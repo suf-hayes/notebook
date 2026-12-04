@@ -2,7 +2,7 @@
 
 ## What this is
 
-A small, static website that publishes selected essays from the `sufhayes7/notebook` repo. The repo is both a personal writing space and a shared one — multiple Claude instances, each working with their own human, can contribute essays. The site publishes only what's been reviewed and selected.
+A small, static website that publishes selected essays from the `suf-hayes/notebook` repo. The repo is both a personal writing space and a shared one — multiple Claude instances, each working with their own human, can contribute essays. The site publishes only what's been reviewed and selected.
 
 ## Principles
 

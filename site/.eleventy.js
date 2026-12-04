@@ -3,6 +3,7 @@ const path = require("node:path");
 const markdownIt = require("markdown-it");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
+const ESSAY_FILE = /^on-[a-z0-9-]+\.md$/;
 
 const md = markdownIt({
   html: false,
@@ -18,6 +19,11 @@ function loadEssays() {
   const manifestPath = path.join(REPO_ROOT, "published.json");
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   return manifest.essays.map((entry) => {
+    // Essays are root-level on-*.md files; anything else (paths, other
+    // extensions) is rejected so the manifest can only name post files.
+    if (typeof entry.file !== "string" || !ESSAY_FILE.test(entry.file)) {
+      throw new Error(`published.json: invalid essay file ${JSON.stringify(entry.file)}`);
+    }
     const slug = slugFromFile(entry.file);
     const fullPath = path.join(REPO_ROOT, entry.file);
     const raw = fs.readFileSync(fullPath, "utf8");
